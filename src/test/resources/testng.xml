@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<!--
+  Master TestNG suite configuration.
+
+  Execution:
+    mvn clean test                                   (run all tests)
+    mvn clean test -Dgroups=smoke                    (smoke only)
+    mvn clean test -Dgroups=api                      (API tests only)
+    mvn clean test -Dbrowser=firefox -Dheadless=true (different browser)
+-->
+<suite name="Automation Framework - Master Suite"
+       verbose="1"
+       parallel="methods"
+       thread-count="2"
+       data-provider-thread-count="2">
+
+    <!-- ===================================================================
+         Test listeners
+         =================================================================== -->
+    <listeners>
+        <listener class-name="org.testng.reporters.XMLReporter"/>
+    </listeners>
+
+    <!-- ===================================================================
+         UI Regression Tests
+         =================================================================== -->
+    <test name="Login UI Tests" preserve-order="true">
+        <groups>
+            <run>
+                <include name="smoke"/>
+                <include name="regression"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="tests.LoginTest"/>
+        </classes>
+    </test>
+
+    <!-- ===================================================================
+         API Tests
+         =================================================================== -->
+    <test name="User API Tests" preserve-order="true">
+        <groups>
+            <run>
+                <include name="smoke"/>
+                <include name="api"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="api.UserAPITest"/>
+        </classes>
+    </test>
+
+</suite>

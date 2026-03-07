@@ -1,0 +1,43 @@
+{
+  "login": {
+    "valid": {
+      "username": "tomsmith",
+      "password": "SuperSecretPassword!",
+      "expectedMessage": "You logged into a secure area!"
+    },
+    "invalid": [
+      {
+        "scenario": "wrong password",
+        "username": "tomsmith",
+        "password": "WrongPassword123",
+        "expectedMessage": "Your password is invalid!"
+      },
+      {
+        "scenario": "unknown user",
+        "username": "unknownuser",
+        "password": "Password123",
+        "expectedMessage": "Your username is invalid!"
+      },
+      {
+        "scenario": "blank credentials",
+        "username": "",
+        "password": "",
+        "expectedMessage": "Your username is invalid!"
+      }
+    ]
+  },
+  "api": {
+    "users": {
+      "validIds": [1, 2, 3, 4, 5, 6],
+      "invalidId": 9999,
+      "newUser": {
+        "name": "John Doe",
+        "job": "QA Engineer"
+      },
+      "updatedUser": {
+        "name": "Jane Doe",
+        "job": "Senior SDET"
+      }
+    }
+  }
+}
